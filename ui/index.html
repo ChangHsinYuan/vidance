@@ -421,7 +421,7 @@
       </div>
       <div class="section">
         <h4>任务分配</h4>
-        <div id="ta***REMOVED***"></div><div id="switch-status" style="font-size:11px;color:#e5534b;margin:2px 2px 6px"></div>
+        <div id="task-assign-list"></div><div id="switch-status" style="font-size:11px;color:#e5534b;margin:2px 2px 6px"></div>
       </div>
       <div class="section">
         <h4>已配置提供商</h4>
@@ -1646,7 +1646,7 @@ function renderModelModal() {
 }
 
 function renderTaskAssignments() {
-  const el = $('#ta***REMOVED***');
+  const el = $('#task-assign-list');
   let html = '';
   for (const [tt, label] of Object.entries(taskLabels)) {
     const active = modelActive[tt] || {};
