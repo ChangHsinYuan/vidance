@@ -85,7 +85,7 @@
 
 <div align="center">
 
-![architecture](./docs/design/arch_v21.svg)
+![architecture](./docs/design/arch_defense_dark.png)
 
 </div>
 

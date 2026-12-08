@@ -85,7 +85,7 @@ English | [简体中文](./README.md)
 
 <div align="center">
 
-![architecture](./docs/design/arch_v21.svg)
+![architecture](./docs/design/arch_defense_dark.png)
 
 </div>
 

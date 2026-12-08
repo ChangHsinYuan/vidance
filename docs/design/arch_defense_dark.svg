@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif">
+<defs>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e9e5f7"/></marker>
+<marker id="aP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a1ff"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff9a5c"/></marker>
+<marker id="aT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38d9a9"/></marker>
+</defs>
+<rect width="2560" height="1440" fill="#2f2652"/>
+<text x="128" y="136" font-size="60" font-weight="700" fill="#ffffff">Vidance：从一句话创意到成片的全自动视频生成系统</text>
+<text x="128" y="196" font-size="28" fill="#cfc8ea">意图输入 → 导演规划 → 内容生成 → 审片闭环 → 剪辑合成 → 成片交付</text>
+<rect x="98" y="258" width="330" height="330" rx="18" fill="#0b1020" opacity="0.3"/>
+<rect x="90" y="250" width="330" height="330" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2"/>
+<rect x="118" y="280" width="52" height="52" rx="12" fill="#3f4753"/>
+<text x="144" y="316" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">I</text>
+<text x="188" y="318" font-size="34" font-weight="700" fill="#3f4753">意图输入</text>
+<text x="120" y="378" font-size="26" fill="#232a36">· 一句话创意 / 灵感</text>
+<text x="120" y="420" font-size="26" fill="#232a36">· 剧本 · 小说长文本</text>
+<text x="120" y="462" font-size="26" fill="#232a36">· 参考图 · 海报风格</text>
+<text x="120" y="504" font-size="26" fill="#232a36">· config 参数（音色/画幅）</text>
+<rect x="494" y="258" width="430" height="330" rx="18" fill="#0b1020" opacity="0.3"/>
+<rect x="486" y="250" width="430" height="330" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2"/>
+<rect x="514" y="280" width="52" height="52" rx="12" fill="#2f6bf0"/>
+<text x="540" y="316" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">D</text>
+<text x="584" y="318" font-size="34" font-weight="700" fill="#2f6bf0">导演规划</text>
+<text x="516" y="378" font-size="26" fill="#232a36">· LLM Agent 总调度</text>
+<text x="516" y="420" font-size="26" fill="#232a36">· 对话式交互 /api/chat</text>
+<text x="516" y="462" font-size="26" fill="#232a36">· 剧本拆解为分镜脚本</text>
+<text x="516" y="504" font-size="26" fill="#232a36">· 任务图 fast / quick / auto</text>
+<rect x="990" y="258" width="470" height="330" rx="18" fill="#0b1020" opacity="0.3"/>
+<rect x="982" y="250" width="470" height="330" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2"/>
+<rect x="1010" y="280" width="52" height="52" rx="12" fill="#7a5af5"/>
+<text x="1036" y="316" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">G</text>
+<text x="1080" y="318" font-size="34" font-weight="700" fill="#7a5af5">内容生成</text>
+<text x="1012" y="376" font-size="26" fill="#232a36">· 文生视频 Wan2.1</text>
+<text x="1012" y="418" font-size="26" fill="#232a36">· 文生图 FLUX · SDXL</text>
+<text x="1012" y="460" font-size="26" fill="#232a36">· 语音合成 CosyVoice</text>
+<text x="1012" y="502" font-size="26" fill="#232a36">· 3D 生成 Hunyuan3D</text>
+<text x="1012" y="544" font-size="26" fill="#232a36">· 爬图兜底 · 占位图</text>
+<rect x="1526" y="258" width="430" height="330" rx="18" fill="#0b1020" opacity="0.3"/>
+<rect x="1518" y="250" width="430" height="330" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2"/>
+<rect x="1546" y="280" width="52" height="52" rx="12" fill="#0ca678"/>
+<text x="1572" y="316" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">P</text>
+<text x="1616" y="318" font-size="34" font-weight="700" fill="#0ca678">剪辑合成</text>
+<text x="1548" y="378" font-size="26" fill="#232a36">· KenBurns 运镜</text>
+<text x="1548" y="420" font-size="26" fill="#232a36">· 字幕 · 转场 · 配乐</text>
+<text x="1548" y="462" font-size="26" fill="#232a36">· ffmpeg 拼接混流</text>
+<text x="1548" y="504" font-size="26" fill="#232a36">· 音画对齐 · 分辨率归一</text>
+<rect x="2022" y="258" width="456" height="330" rx="18" fill="#0b1020" opacity="0.3"/>
+<rect x="2014" y="250" width="456" height="330" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2"/>
+<rect x="2042" y="280" width="52" height="52" rx="12" fill="#1a7f37"/>
+<text x="2068" y="316" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">O</text>
+<text x="2112" y="318" font-size="34" font-weight="700" fill="#1a7f37">成片交付</text>
+<text x="2044" y="378" font-size="26" fill="#232a36">· final.mp4 成片</text>
+<text x="2044" y="420" font-size="26" fill="#232a36">· 封面海报生成</text>
+<text x="2044" y="462" font-size="26" fill="#232a36">· Web 流式预览</text>
+<text x="2044" y="504" font-size="26" fill="#232a36">· diagnose 质检报告</text>
+<line x1="426" y1="415" x2="478" y2="415" stroke="#e9e5f7" stroke-width="5" marker-end="url(#aG)"/>
+<line x1="922" y1="415" x2="974" y2="415" stroke="#e9e5f7" stroke-width="5" marker-end="url(#aG)"/>
+<line x1="1458" y1="415" x2="1510" y2="415" stroke="#e9e5f7" stroke-width="5" marker-end="url(#aG)"/>
+<line x1="1954" y1="415" x2="2006" y2="415" stroke="#e9e5f7" stroke-width="5" marker-end="url(#aG)"/>
+<rect x="990" y="668" width="966" height="210" rx="18" fill="#0b1020" opacity="0.3"/>
+<rect x="982" y="660" width="966" height="210" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2"/>
+<rect x="1010" y="690" width="52" height="52" rx="12" fill="#e8590c"/>
+<text x="1036" y="726" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">V</text>
+<text x="1080" y="728" font-size="34" font-weight="700" fill="#e8590c">审片闭环 · 质量自检</text>
+<text x="1012" y="790" font-size="26" fill="#232a36">· 视觉 Critic 逐镜检查：画质 · 主体一致性 · 图文匹配度打分</text>
+<text x="1012" y="834" font-size="26" fill="#232a36">· 低分镜头自动重生成或占位兜底，输出 diagnose 提示卡</text>
+<line x1="1150" y1="588" x2="1150" y2="648" stroke="#b3a1ff" stroke-width="4" marker-end="url(#aP)"/>
+<text x="1164" y="626" font-size="22" fill="#b3a1ff">逐镜送审</text>
+<line x1="1370" y1="652" x2="1370" y2="592" stroke="#ff9a5c" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#aO)"/>
+<text x="1384" y="626" font-size="22" fill="#ff9a5c">不通过 · 重生成</text>
+<line x1="1733" y1="656" x2="1733" y2="596" stroke="#38d9a9" stroke-width="4" marker-end="url(#aT)"/>
+<text x="1747" y="626" font-size="22" fill="#38d9a9">通过</text>
+<rect x="98" y="948" width="1310" height="390" rx="18" fill="#0b1020" opacity="0.3"/>
+<rect x="90" y="940" width="1310" height="390" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2"/>
+<rect x="118" y="970" width="52" height="52" rx="12" fill="#2f6bf0"/>
+<text x="144" y="1006" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">S</text>
+<text x="188" y="1008" font-size="34" font-weight="700" fill="#2f6bf0">模型与服务层</text>
+<rect x="118" y="1030" width="300" height="64" rx="12" fill="#ffffff" stroke="#2f6bf0" stroke-width="2"/>
+<text x="268" y="1070" font-size="23" text-anchor="middle"><tspan fill="#232a36">API 网关 </tspan><tspan fill="#2f6bf0" font-weight="700">:8894</tspan></text>
+<rect x="436" y="1030" width="300" height="64" rx="12" fill="#ffffff" stroke="#0ca678" stroke-width="2"/>
+<text x="586" y="1070" font-size="23" text-anchor="middle"><tspan fill="#232a36">TTS 语音 </tspan><tspan fill="#0ca678" font-weight="700">:9880</tspan></text>
+<rect x="754" y="1030" width="300" height="64" rx="12" fill="#ffffff" stroke="#7a5af5" stroke-width="2"/>
+<text x="904" y="1070" font-size="23" text-anchor="middle"><tspan fill="#232a36">Wan 视频 </tspan><tspan fill="#7a5af5" font-weight="700">:8189</tspan></text>
+<rect x="1072" y="1030" width="300" height="64" rx="12" fill="#ffffff" stroke="#7a5af5" stroke-width="2"/>
+<text x="1222" y="1070" font-size="23" text-anchor="middle"><tspan fill="#232a36">FLUX 图像 </tspan><tspan fill="#7a5af5" font-weight="700">:8192</tspan></text>
+<rect x="118" y="1112" width="300" height="64" rx="12" fill="#ffffff" stroke="#7a5af5" stroke-width="2"/>
+<text x="268" y="1152" font-size="23" text-anchor="middle"><tspan fill="#232a36">SDXL 图像 </tspan><tspan fill="#7a5af5" font-weight="700">:8191</tspan></text>
+<rect x="436" y="1112" width="300" height="64" rx="12" fill="#ffffff" stroke="#e8590c" stroke-width="2"/>
+<text x="586" y="1152" font-size="23" text-anchor="middle"><tspan fill="#232a36">Hunyuan3D </tspan><tspan fill="#e8590c" font-weight="700">:8193</tspan></text>
+<rect x="754" y="1112" width="300" height="64" rx="12" fill="#ffffff" stroke="#e8590c" stroke-width="2"/>
+<text x="904" y="1152" font-size="23" text-anchor="middle"><tspan fill="#232a36">HunyuanV </tspan><tspan fill="#e8590c" font-weight="700">:8190</tspan></text>
+<rect x="1072" y="1112" width="300" height="64" rx="12" fill="#ffffff" stroke="#3f4753" stroke-width="2"/>
+<text x="1222" y="1152" font-size="23" text-anchor="middle"><tspan fill="#232a36">ComfyUI-h3 </tspan><tspan fill="#3f4753" font-weight="700">:8188</tspan></text>
+<text x="120" y="1234" font-size="26" fill="#cfc8ea">所有模型封装为独立 HTTP 服务：一键启停 · 懒加载按需上显存 · GPU 池统一调度</text>
+<text x="120" y="1278" font-size="26" fill="#cfc8ea">生成失败自动降级：外部图片爬取 → 占位图兜底，保证任务必出片</text>
+<rect x="1468" y="948" width="500" height="390" rx="18" fill="#0b1020" opacity="0.3"/>
+<rect x="1460" y="940" width="500" height="390" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2"/>
+<rect x="1488" y="970" width="52" height="52" rx="12" fill="#3f4753"/>
+<text x="1514" y="1006" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">K</text>
+<text x="1558" y="1008" font-size="34" font-weight="700" fill="#3f4753">工程底座</text>
+<text x="1490" y="1072" font-size="26" fill="#232a36">· 18 套集成测试 · CI 全绿</text>
+<text x="1490" y="1118" font-size="26" fill="#232a36">· Docker 镜像 · GHCR 公开发布</text>
+<text x="1490" y="1164" font-size="26" fill="#232a36">· start_services.sh 一键启停</text>
+<text x="1490" y="1210" font-size="26" fill="#232a36">· 调度器：队列 · 断点续跑</text>
+<text x="1490" y="1256" font-size="26" fill="#232a36">· 中英双文档 · 徽章看板</text>
+<rect x="2028" y="948" width="450" height="390" rx="18" fill="#0b1020" opacity="0.3"/>
+<rect x="2020" y="940" width="450" height="390" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2"/>
+<rect x="2048" y="970" width="52" height="52" rx="12" fill="#1a7f37"/>
+<text x="2074" y="1006" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">X</text>
+<text x="2118" y="1008" font-size="34" font-weight="700" fill="#1a7f37">交付形态</text>
+<text x="2050" y="1072" font-size="26" fill="#232a36">· CLI 一条命令出片</text>
+<text x="2050" y="1118" font-size="26" fill="#232a36">· REST API / OpenAPI</text>
+<text x="2050" y="1164" font-size="26" fill="#232a36">· Web 控制台实时进度</text>
+<text x="2050" y="1210" font-size="26" fill="#232a36">· GitHub Actions 端到端演示</text>
+<text x="2470" y="1398" font-size="22" fill="#b9aede" text-anchor="end">Vidance v1.1 · 架构总览 · 2026</text>
+</svg>
