@@ -21,7 +21,7 @@ English | [简体中文](./README.md)
 
 ![hero](./docs/assets/hero.gif)
 
-[Quick Start](#-quick-start) · [Demos](#-demos) · [Architecture](#️-architecture) · [Five-Tier Deployment](#-five-tier-capability-matrix) · [Docs](#-documentation)
+[Quick Start](#-quick-start) · [Demos](#-demos) · [Architecture](#️-architecture) · [Five-Tier Deployment](#-five-tier-capability-matrix) · [Docs](#-documentation) · [Landing Page](https://changhsinyuan.github.io/vidance/)
 
 **Makes films even on a GPU-less laptop; with 4 GPUs you get the full suite.**
 

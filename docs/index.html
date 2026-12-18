@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidance — 从一句话创意到成片的全自动 AI 视频生成系统</title>
+<meta name="description" content="LLM 编剧 → 生成 → 边生边审 → 配音 → 剪辑 → 成片，一条命令全自动。无 GPU 也能出片，有 4 卡就是全家桶。">
+<meta property="og:title" content="Vidance — 全自动 AI 视频生成系统">
+<meta property="og:description" content="中文一句话 → 有声短片，一条命令。">
+<meta property="og:image" content="https://changhsinyuan.github.io/vidance/assets/poster.jpg">
+<meta property="og:url" content="https://changhsinyuan.github.io/vidance/">
+<style>
+:root{--bg:#120e28;--card:#1e1840;--line:#2e2560;--tx:#eceaf6;--mut:#a49cc9;--acc:#8b7cf8;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#120e28 0%,#1a1240 60%,#120e28 100%);color:var(--tx);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:9;background:rgba(18,14,40,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:20px;color:var(--tx);text-decoration:none}
+.logo b{color:var(--acc)}
+nav a.lk{color:var(--mut);text-decoration:none;margin-left:22px;font-size:15px}
+nav a.lk:hover{color:var(--tx)}
+.hero{text-align:center;padding:84px 0 56px}
+.hero h1{font-size:52px;font-weight:800;letter-spacing:1px}
+.hero h1 span{background:linear-gradient(90deg,#8b7cf8,#e8590c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.tag{font-size:20px;color:var(--mut);margin:18px 0 6px}
+.hero p.sub{font-size:15px;color:#7f77a8;margin-bottom:30px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.btn{display:inline-block;padding:11px 26px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600}
+.btn.pri{background:linear-gradient(90deg,#7a5af5,#a78bfa);color:#fff}
+.btn.pri:hover{opacity:.88}
+.btn.gho{border:1px solid var(--line);color:var(--tx)}
+.btn.gho:hover{border-color:var(--acc);color:var(--acc)}
+.bdg img{margin:0 3px 6px}
+.stats{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stats div{text-align:center}
+.stats b{display:block;font-size:26px;color:var(--acc)}
+.stats span{font-size:13px;color:var(--mut)}
+section{padding:52px 0}
+h2{font-size:30px;font-weight:800;margin-bottom:8px}
+h2::before{content:"";display:inline-block;width:10px;height:26px;border-radius:5px;background:linear-gradient(180deg,#8b7cf8,#e8590c);margin-right:14px;vertical-align:-3px}
+p.desc{color:var(--mut);margin-bottom:26px}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.shot img,.shot video{width:100%;border-radius:10px;display:block}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.vids .cap{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--mut);padding:10px 4px 2px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.fc:hover{border-color:#4a3c8f}
+.fc .ic{display:inline-flex;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;margin-bottom:12px}
+.fc h3{font-size:18px;margin-bottom:6px}
+.fc p{font-size:14px;color:var(--mut)}
+pre{background:#0c0920;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:#c9c2ee;line-height:1.8;margin-bottom:22px}
+pre b{color:#8be9a8;font-weight:400}
+.step{color:var(--mut);font-size:14px;margin:14px 0 6px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;text-align:center;color:var(--mut);font-size:14px}
+footer a{color:var(--tx);text-decoration:none;margin:0 10px}
+footer a:hover{color:var(--acc)}
+footer .cp{margin-top:12px;font-size:12.5px;color:#6f6795}
+@media(max-width:640px){.hero h1{font-size:34px}.hero{padding:56px 0 36px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#">Vidan<b>ce</b></a>
+<div>
+<a class="lk" href="#demo">效果演示</a>
+<a class="lk" href="#feat">核心特性</a>
+<a class="lk" href="#arch">系统架构</a>
+<a class="lk" href="#start">快速开始</a>
+<a class="lk" href="https://github.com/ChangHsinYuan/vidance">GitHub</a>
+</div>
+</div></nav>
+
+<header class="hero wrap">
+<h1>Vidan<span>ce</span></h1>
+<p class="tag">从一句话创意，到一整部有声短片。</p>
+<p class="sub">LLM 编剧 → 内容生成 → 边生边审 → TTS 配音 → 剪辑特效 → 成片，一条命令全自动。<br>无 GPU 的笔记本也能出片；有 4 卡就是全家桶。</p>
+<div class="btns">
+<a class="btn pri" href="https://github.com/ChangHsinYuan/vidance">GitHub 仓库</a>
+<a class="btn gho" href="https://gitee.com/zxy_mambaout/vidance">Gitee 镜像</a>
+<a class="btn gho" href="https://github.com/ChangHsinYuan/vidance/releases/tag/v1.1.0">v1.1.0 Release</a>
+</div>
+<p class="bdg">
+<img src="https://github.com/ChangHsinYuan/vidance/actions/workflows/ci.yml/badge.svg" alt="CI">
+<img src="https://img.shields.io/badge/version-1.1.0-8b7cf8" alt="version">
+<img src="https://img.shields.io/badge/license-Apache--2.0-1a7f37" alt="license">
+<img src="https://img.shields.io/badge/tests-18_suites-brightgreen" alt="tests">
+<img src="https://img.shields.io/badge/image-ghcr.io-2496ed" alt="docker">
+</p>
+<div class="stats">
+<div><b>28</b><span>智能体</span></div>
+<div><b>18</b><span>套集成测试</span></div>
+<div><b>5</b><span>档部署</span></div>
+<div><b>22+</b><span>音色</span></div>
+</div>
+</header>
+
+<section id="demo" class="wrap">
+<h2>效果演示</h2>
+<p class="desc">以下视频均为仓库内真实成片，点击即可播放。</p>
+<div class="shot"><img src="assets/hero.gif" alt="全流程演示 GIF" loading="lazy"></div>
+<div class="vids" style="margin-top:20px">
+<div class="shot"><video controls preload="none" poster="assets/thumb-auto-healing.jpg" src="demo/auto-healing.mp4"></video><div class="cap">全链路 auto（12s）· auto "治愈系小短片"</div></div>
+<div class="shot"><video controls preload="none" poster="assets/thumb-template-cinematic.jpg" src="demo/template-cinematic.mp4"></video><div class="cap">电影感模板 · --template cinematic</div></div>
+<div class="shot"><video controls preload="none" poster="assets/thumb-demo-wan.jpg" src="demo/demo-wan.mp4"></video><div class="cap">Wan T2V 直出 · quick "三只猫在草地奔跑"</div></div>
+<div class="shot"><video controls preload="none" poster="assets/thumb-demo-svg.jpg" src="demo/demo-svg.mp4"></video><div class="cap">SVG 动画（纯 CPU）· svg --concept "小鸭子骑自行车"</div></div>
+<div class="shot"><video controls preload="none" poster="assets/thumb-demo-blender3d.jpg" src="demo/demo-blender3d.mp4"></video><div class="cap">Blender 3D（纯 CPU）· blender3d "3D 几何演示"</div></div>
+<div class="shot"><video controls preload="none" poster="assets/thumb-demo-ppt.jpg" src="demo/demo-ppt.mp4"></video><div class="cap">LLM 生成 PPT · ppt "Vidance 项目介绍" --video</div></div>
+</div>
+</section>
+<section id="feat" class="wrap">
+<h2>核心特性</h2>
+<p class="desc">导演 / 生成 / 后期 / 审片四层 Agent 物理解耦，chain 编排 + 黑板共享 + 全轨迹可视化。</p>
+<div class="feat">
+<div class="fc"><span class="ic" style="background:#2f6bf0">导</span><h3>导演智能体</h3><p>LLM 编剧、分镜规划、六维完整度多轮追问补全概念，对话式创作，剧本文本 / 小说一键改编成片。</p></div>
+<div class="fc"><span class="ic" style="background:#7a5af5">生</span><h3>多引擎生成</h3><p>Wan2.x 文生视频 / 图生视频，FLUX · SDXL 文生图，CosyVoice 本地克隆音色，Hunyuan3D 3D 重建。</p></div>
+<div class="fc"><span class="ic" style="background:#e8590c">审</span><h3>边生边审</h3><p>生成中实时抽取 latent 预览帧粗审，画面崩坏立即中断止损换 seed；成片逐镜质检打分，低分自动重生成。</p></div>
+<div class="fc"><span class="ic" style="background:#0ca678">剪</span><h3>剪辑合成</h3><p>KenBurns 运镜、30+ 转场、8 种特效、LUT 调色、BGM ducking、faster-whisper 字幕烧录。</p></div>
+<div class="fc"><span class="ic" style="background:#3f4753">编</span><h3>编辑全家桶</h3><p>SAM2 分割抠图打码换底、YOLO 自动检测、FLUX Fill 生成式重绘、VACE 参考图生视频、"把猫换成狗"指令式编辑。</p></div>
+<div class="fc"><span class="ic" style="background:#d6409f">创</span><h3>多形态输出</h3><p>有声短片 / 营销号快剪 / SVG 动画 / LLM 生成 PPT（mp4+PDF+PNG）/ Blender 3D / 宣传海报。</p></div>
+<div class="fc"><span class="ic" style="background:#f59f00">控</span><h3>自然语言操控</h3><p>t2c 微调模型把中文口语直接翻译成 Vidance 命令；视频链接二创：下载理解 → 改写解说 → 重配音。</p></div>
+<div class="fc"><span class="ic" style="background:#1a7f37">工</span><h3>工程质量</h3><p>18 套集成测试 CI 全绿、五档部署一键安装、doctor 自检、断点续跑、失败自诊断提示卡。</p></div>
+</div>
+</section>
+<section id="arch" class="wrap">
+<h2>系统架构</h2>
+<p class="desc">意图输入 → 导演规划 → 内容生成 → 审片闭环 → 剪辑合成 → 成片交付；底部为模型服务层与工程底座。</p>
+<div class="shot"><img src="design/arch_defense_dark.png" alt="Vidance 系统架构图" loading="lazy"></div>
+</section>
+
+<section id="start" class="wrap">
+<h2>快速开始</h2>
+<p class="desc">路线 A 无 GPU、5 分钟出片；路线 B 克隆仓库解锁全部 GPU 档位。</p>
+<div class="step">路线 A · Docker 一条龙（LLM 走云端 API，纯 CPU）</div>
+<pre><b>docker</b> run -d --name vidance -p 9400:8894 \
+  -e VIDANCE_TIER=none -e VIDANCE_PORT=8894 \
+  -v $PWD/config:/app/config -v $PWD/output:/app/output \
+  ghcr.io/changhsinyuan/vidance-api:latest
+
+<b>docker</b> exec -it vidance python core/vidance.py init      <i># 配置向导</i>
+<b>docker</b> exec vidance python core/vidance.py fast "深夜便利店的一只橘猫" -n 3</pre>
+<div class="step">路线 B · 克隆仓库（含 GPU 档位）</div>
+<pre><b>git</b> clone https://github.com/ChangHsinYuan/vidance.git && cd vidance
+<b>bash</b> deploy/install.sh                                    <i># 探测GPU/磁盘/网络 → 选档 → 起容器 → 冒烟</i>
+<b>python</b> core/vidance.py init
+<b>python</b> core/vidance.py fast "深夜便利店的一只橘猫" -n 3     <i># 无 GPU 也能跑</i></pre>
+<div class="step">浏览器打开 <b>http://&lt;ip&gt;:9400/ui</b> 即是 WebUI，成片在挂载的 output/ 里。</div>
+</section>
+
+<footer><div class="wrap">
+<div>
+<a href="https://github.com/ChangHsinYuan/vidance">GitHub</a>·
+<a href="https://gitee.com/zxy_mambaout/vidance">Gitee</a>·
+<a href="https://github.com/ChangHsinYuan/vidance/releases/tag/v1.1.0">Release</a>·
+<a href="https://github.com/ChangHsinYuan/vidance/blob/master/README.md">文档</a>
+</div>
+<div class="cp">Apache-2.0 License · 由 GitHub Pages 托管 · © 2026 Vidance</div>
+</div></footer>
+</body>
+</html>
