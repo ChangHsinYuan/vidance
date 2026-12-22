@@ -6,10 +6,10 @@
     "base_url": "https://api.llm.example.com/v1",
     "api_key": "YOUR_LLM_API_KEY",
     "models": {
-      "script": "deepseek-v4-flash-ascend1",
-      "prompt_opt": "deepseek-v4-flash-ascend1",
-      "review": "qwen3.8-chat",
-      "review_strict": "qwen3.8-chat"
+      "script": "deepseek-flash-2",
+      "prompt_opt": "deepseek-flash-2",
+      "review": "qwen3.8-flash-next-2",
+      "review_strict": "qwen3.8-flash-next-2"
     }
   },
   "comfyui": {

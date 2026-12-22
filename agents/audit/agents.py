@@ -49,7 +49,7 @@ def describe(p):
     return TaskResult(ok=bool(desc), artifacts={'description': desc})
 
 
-DEFAULT_ENSEMBLE = ['qwen3.8-chat']
+DEFAULT_ENSEMBLE = ['qwen3.8-flash-next-2']
 
 
 @register(name='audit.review_ensemble', layer='audit',
