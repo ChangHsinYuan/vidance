@@ -106,7 +106,10 @@ class LLMClient:
         }
         data = json.dumps(payload, ensure_ascii=False).encode('utf-8')
         last_err = None
-        for attempt in range(retries + 1):
+        attempt = 0
+        n429 = 0
+        import time
+        while attempt < retries + 1:
             req = urllib.request.Request(
                 f'{base_url}/chat/completions',
                 data=data,
@@ -123,13 +126,39 @@ class LLMClient:
                     raise RuntimeError('LLM returned None content')
                 return content
             except urllib.error.HTTPError as e:
-                raise RuntimeError(f'LLM API {e.code}: {e.read().decode()}')
+                try:
+                    body = e.read().decode('utf-8', 'ignore')
+                except Exception:
+                    body = ''
+                if e.code == 429 and n429 < 5:
+                    n429 += 1
+                    wait = self._rate_limit_wait(body)
+                    print(f'  [llm] 429 限流，等待 {wait}s 后重试（{n429}/5）...')
+                    time.sleep(wait)
+                    continue
+                raise RuntimeError(f'LLM API {e.code}: {body}')
             except Exception as e:
                 last_err = e
-                if attempt < retries:
-                    import time
+                attempt += 1
+                if attempt < retries + 1:
                     time.sleep(3)
         raise last_err
+
+    @staticmethod
+    def _rate_limit_wait(body: str) -> int:
+        """从 429 响应体解析限流重置时间，返回等待秒数（钳制 5-180s；解析失败退化为固定 30s）。"""
+        import re
+        import time as _t
+        from datetime import datetime, timezone
+        m = re.search(r'Limit resets at:\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) UTC', body)
+        if m:
+            try:
+                reset = datetime.strptime(m.group(1), '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
+                wait = (reset - datetime.now(timezone.utc)).total_seconds() + 5
+                return int(max(5, min(180, wait)))
+            except Exception:
+                pass
+        return 30
 
     def chat_stream(self, messages: list, model: str = None, temperature: float = 0.7,
                     max_tokens: int = 4096, timeout: int = 300, on_chunk=None) -> str:
